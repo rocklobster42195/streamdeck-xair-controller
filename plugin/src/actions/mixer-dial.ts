@@ -140,17 +140,19 @@ export abstract class MixerDial<S extends JsonObject> extends SingletonAction<S>
     }
 
     private image(inst: DialInstance<S>): string {
+        const s = inst.settings as { stripBackground?: string; style?: string };
+        const transparent = s.stripBackground === "transparent" && s.style !== "classic";
         const t = (k: string) => streamDeck.i18n.t(k);
-        if (mixerConnection.state === "unconfigured") return renderFaderMessage("setup", t("key.setup"), t("key.setup_hint"));
-        if (mixerConnection.state !== "online") return renderFaderMessage("offline", t("key.offline"), t("key.offline_hint"));
+        if (mixerConnection.state === "unconfigured") return renderFaderMessage("setup", t("key.setup"), t("key.setup_hint"), transparent);
+        if (mixerConnection.state !== "online") return renderFaderMessage("offline", t("key.offline"), t("key.offline_hint"), transparent);
         const c = this.content(inst);
-        if ("choose" in c) return renderFaderMessage("choose", t("key.choose"), t("key.choose_hint"));
+        if ("choose" in c) return renderFaderMessage("choose", t("key.choose"), t("key.choose_hint"), transparent);
         const { ref } = this.meterOf(inst.settings);
         const meter: MeterFrame = inst.feed.frame(ref && MeterFeed.isStereo(ref) ? 2 : 1);
         // The row's Panorama behind the dial (from XR-C's engine, or the plugin that leads the group);
         // none on a dial that doesn't take part (the effect runs on behind its neighbours)
         const id = inst.action.id;
         const background = panoramaRows.effectOf(id) && panoramaRows.isMember(id) && panorama.isActive(id) ? panorama.renderSlice(id) : undefined;
-        return renderFaderStrip({ ...c.view, levels: meter.levels, peaks: meter.peaks, vus: meter.vus, background });
+        return renderFaderStrip({ ...c.view, levels: meter.levels, peaks: meter.peaks, vus: meter.vus, background, transparent });
     }
 }

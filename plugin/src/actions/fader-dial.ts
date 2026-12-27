@@ -13,6 +13,8 @@ type FaderSettings = {
     style?: FaderStyle;
     /** The name line: plain (default), in the scribble colour, or as a coloured strip. */
     header?: FaderHeader;
+    /** "transparent": the touch strip's own background shows through. */
+    stripBackground?: "black" | "transparent";
     /** dB per dial tick. */
     step?: number;
 } & JsonObject;

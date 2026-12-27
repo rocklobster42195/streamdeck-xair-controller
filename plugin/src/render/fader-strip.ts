@@ -35,6 +35,8 @@ export type FaderView = {
     header?: FaderHeader;
     /** The Panorama effect's slice behind the dial (SVG fragment), if it shows one. */
     background?: string;
+    /** The touch strip's own background shows through (not in the classic look; an effect wins). */
+    transparent?: boolean;
     /** Inverted scribble colour (dark strip, text and frame in the colour). */
     inverted?: boolean;
 };
@@ -59,10 +61,11 @@ export function renderFaderStrip(v: FaderView): string {
         // The fader by its travel (-∞ = 0 %, +10 dB = 100 %), not on the meter's dBFS scale
         positionBar: faderBarH,
         background: v.background,
+        transparent: v.transparent,
     });
 }
 
 /** Not ready: no mixer set up, mixer offline, or no channel chosen. */
-export function renderFaderMessage(kind: "setup" | "offline" | "choose", label: string, hint: string): string {
-    return renderLevelMessage(kind === "offline" ? mdiLanDisconnect : mdiTuneVertical, kind === "offline" ? "#ff5a5a" : "#8a8a90", label, hint);
+export function renderFaderMessage(kind: "setup" | "offline" | "choose", label: string, hint: string, transparent = false): string {
+    return renderLevelMessage(kind === "offline" ? mdiLanDisconnect : mdiTuneVertical, kind === "offline" ? "#ff5a5a" : "#8a8a90", label, hint, transparent);
 }

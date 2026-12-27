@@ -6,6 +6,8 @@ import { XAirMixer, XAirScenes, XAirSends, XAirStrips, type Strip, type StripRef
 export type GlobalSettings = {
     /** The mixer's IP address or host name, optionally with a port ("192.168.1.50", "127.0.0.1:10125"). */
     mixerHost?: string;
+    /** The background of all keys: "black" (default) or "transparent". */
+    keyBackground?: string;
 };
 
 export type ConnectionState = "unconfigured" | "connecting" | "online" | "offline";

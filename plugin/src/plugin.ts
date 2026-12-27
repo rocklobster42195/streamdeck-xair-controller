@@ -1,5 +1,5 @@
 import streamDeck from "@elgato/streamdeck";
-import { setKitLogger } from "@rocklobster42195/streamdeck-kit";
+import { setKeyBackground, setKitLogger } from "@rocklobster42195/streamdeck-kit";
 import { ChannelKey } from "./actions/channel-key";
 import { FaderDial } from "./actions/fader-dial";
 import { MuteGroupKey } from "./actions/mute-group-key";
@@ -21,10 +21,14 @@ streamDeck.actions.registerAction(new SnapshotKey());
 
 initPiBridge();
 trackXacActions();
-streamDeck.settings.onDidReceiveGlobalSettings<GlobalSettings>((ev) => mixerConnection.configure(ev.settings));
+const configure = (settings: GlobalSettings) => {
+    setKeyBackground(settings.keyBackground);
+    mixerConnection.configure(settings);
+};
+streamDeck.settings.onDidReceiveGlobalSettings<GlobalSettings>((ev) => configure(ev.settings));
 
 await streamDeck.connect();
-mixerConnection.configure(await streamDeck.settings.getGlobalSettings<GlobalSettings>());
+configure(await streamDeck.settings.getGlobalSettings<GlobalSettings>());
 streamDeck.logger.info("XR-C started");
 // deckbus: offer the mixer's meters to other plugins (works without it if the bus can't start)
 void startXacBus();

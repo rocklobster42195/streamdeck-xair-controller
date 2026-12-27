@@ -4,7 +4,7 @@
 //    dark with frame and name in the colour. Muted: red background with a crossed speaker (a red
 //    channel also gets hatching); muted by a mute group or DCA: a red frame instead.
 //  - "meter": vertical LED bars (mono or stereo) with the fader marker, a clip indicator and the dB.
-import { meterBar, mdi, wrap } from "@rocklobster42195/streamdeck-kit";
+import { meterBar, mdi, noShadow, wrap } from "@rocklobster42195/streamdeck-kit";
 import { formatDb, type MuteReason, type StripColor } from "xair-client";
 import { mdiLanDisconnect, mdiTuneVertical, mdiVolumeOff } from "@mdi/js";
 import { scribbleColor, textOn } from "./colors";
@@ -55,7 +55,7 @@ function scribbleLook(v: ChannelKeyView): string[] {
     if (v.levels?.length) {
         // Optional thin meter along the bottom edge
         parts.push(`<rect x="10" y="${SIZE - 12}" width="${SIZE - 20}" height="6" rx="3" fill="#000" opacity="0.45"/>`);
-        parts.push(...meterBar({ x: 12, y: SIZE - 11, length: SIZE - 24, thickness: 4, levels: [Math.max(...v.levels)], segments: 24, gap: 1, off: "none" }));
+        parts.push(noShadow(meterBar({ x: 12, y: SIZE - 11, length: SIZE - 24, thickness: 4, levels: [Math.max(...v.levels)], segments: 24, gap: 1, off: "none" }).join("")));
     }
     if (v.muted === "group" || v.muted === "dca") parts.push(`<rect x="3" y="3" width="${SIZE - 6}" height="${SIZE - 6}" rx="12" fill="none" stroke="${MUTE_RED}" stroke-width="6"/>`, badge(v.muted === "group" ? "MG" : "DCA"));
     return parts;
@@ -72,7 +72,7 @@ function meterLook(v: ChannelKeyView): string[] {
     const parts = [
         `<rect width="${SIZE}" height="${SIZE}" rx="14" fill="#101010"/>`,
         ...nameLine(v, color),
-        ...meterBar({ x: bx, y: top, length: h, thickness: width, levels, peaks: v.peaks, segments: 18, gap: 1.5, orientation: "vertical" }),
+        noShadow(meterBar({ x: bx, y: top, length: h, thickness: width, levels, peaks: v.peaks, segments: 18, gap: 1.5, orientation: "vertical" }).join("")),
     ];
     // The fader by its travel beside the meter (-∞ at the bottom, +10 dB at the top)
     parts.push(faderBarV(bx + width + 9, top, h, v.fader, muted ? "#5a5a60" : color));

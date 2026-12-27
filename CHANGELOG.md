@@ -4,6 +4,10 @@ All notable changes to the X-Air Controller are documented here.
 
 ## [Unreleased]
 
+### Added
+- **Transparent background for the dials** (settings window of the Fader and Send dials, Background): the touch strip's own background shows through in the Digital, Ring and Pie looks. A Panorama effect is drawn over it; Classic keeps its dark case.
+- **Transparent background for the keys** ("Background of all keys" in the settings of every key): the background picture of your Stream Deck page shows through, and symbols and texts get a soft shadow. One choice for all keys of the plugin; black stays the default. Coloured keys keep their colour: scribble strips, a channel muted on the key, an active mute group, and a snapshot waiting for the second press.
+
 ### Changed
 - **New symbols for choosing the look** of the Fader and Send dials and the Channel key: two rows of LEDs with their peaks for Digital, a VU meter for Classic (kit 0.1.0-alpha.48, as in the System Audio Controller).
 

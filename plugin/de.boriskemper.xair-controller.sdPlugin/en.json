@@ -67,6 +67,8 @@
 			"mode_immediate": "Immediately",
 			"mode_hold": "Hold",
 			"snapshot_mode_hint": "Press twice: the first press arms the key (it pulses yellow for 2 s), the second loads.",
+			"dial_background": "Background",
+			"dial_background_hint": "Transparent: the touch strip's own background shows through. If the dial takes part in the Panorama, the effect is drawn over it.",
 			"header": "Name line",
 			"header_plain": "White",
 			"header_color": "Colour",

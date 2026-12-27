@@ -1,6 +1,6 @@
 import streamDeck, { action, type DidReceiveSettingsEvent, type KeyAction, type KeyDownEvent, type KeyUpEvent, SingletonAction, type WillAppearEvent, type WillDisappearEvent } from "@elgato/streamdeck";
 import type { JsonObject } from "@elgato/utils";
-import { frames } from "@rocklobster42195/streamdeck-kit";
+import { FeedbackPainter, frames } from "@rocklobster42195/streamdeck-kit";
 import { muteReason, parseStripId } from "xair-client";
 import { mixerConnection } from "../mixer/connection";
 import { MeterFeed } from "../mixer/meter-feed";
@@ -19,7 +19,7 @@ type ChannelSettings = {
     header?: FaderHeader;
 } & JsonObject;
 
-type Instance = { action: KeyAction<ChannelSettings>; settings: ChannelSettings; feed: MeterFeed; downAt?: number; lastImage?: string };
+type Instance = { action: KeyAction<ChannelSettings>; settings: ChannelSettings; feed: MeterFeed; downAt?: number; lastImage?: string; painter: FeedbackPainter };
 
 /** A press this long resets peak hold and the clip indicator instead of muting. */
 const HOLD_MS = 600;
@@ -41,13 +41,16 @@ export class ChannelKey extends SingletonAction<ChannelSettings> {
 
     override onWillAppear(ev: WillAppearEvent<ChannelSettings>): void {
         if (!ev.action.isKey()) return;
-        this.instances.set(ev.action.id, { action: ev.action, settings: ev.payload.settings, feed: new MeterFeed() });
+        const { action } = ev;
+        this.instances.get(action.id)?.painter.dispose();
+        this.instances.set(action.id, { action, settings: ev.payload.settings, feed: new MeterFeed(), painter: new FeedbackPainter((image) => action.setImage(image)) });
         this.refresh(ev.action.id);
     }
 
     override onWillDisappear(ev: WillDisappearEvent<ChannelSettings>): void {
         this.instances.get(ev.action.id)?.feed.stop();
         frames.stop(`channel-${ev.action.id}`);
+        this.instances.get(ev.action.id)?.painter.dispose();
         this.instances.delete(ev.action.id);
     }
 
@@ -103,7 +106,7 @@ export class ChannelKey extends SingletonAction<ChannelSettings> {
         const image = this.image(inst);
         if (image === inst.lastImage) return;
         inst.lastImage = image;
-        void inst.action.setImage(image).catch((e) => streamDeck.logger.warn("[channel] setImage failed", e));
+        inst.painter.draw(image);
     }
 
     private image(inst: Instance): string {

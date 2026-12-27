@@ -67,6 +67,8 @@
 			"mode_immediate": "Sofort",
 			"mode_hold": "Halten",
 			"snapshot_mode_hint": "Zweimal drücken: Der erste Druck macht die Taste scharf (sie pulsiert 2 s gelb), der zweite lädt.",
+			"dial_background": "Hintergrund",
+			"dial_background_hint": "Transparent: Der eigene Hintergrund des Touchstrips scheint durch. Macht das Dial im Panorama mit, liegt der Effekt darüber.",
 			"header": "Namenszeile",
 			"header_plain": "Weiß",
 			"header_color": "Farbe",

@@ -148,6 +148,11 @@ Dials offer four styles:
 
 **Reading the VU meter:** a VU meter shows the *average* loudness, not the peaks. Its needle takes about 300 ms to settle, which is what makes it calm and pleasant to watch. XR-C calibrates **0 VU to -18 dBFS**, the usual studio reference: music that sits around 0 VU is at a good level.
 
+### Transparent backgrounds
+
+- **Dials:** *Background* in the settings window of the Fader and Send dials. With **Transparent**, the touch strip's own background shows through (Digital, Ring and Pie). A Panorama effect is drawn over it.
+- **Keys:** *Background of all keys* in the settings of every key. With **Transparent**, the background picture of your Stream Deck page shows through, and symbols and texts get a soft shadow. Keys filled with a colour, like the scribble strips, stay as they are.
+
 ## A short mixer primer
 
 New to digital mixers? These are the terms XR-C uses, in a few lines each.

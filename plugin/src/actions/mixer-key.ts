@@ -2,10 +2,11 @@
 // deduplicated redraw on every mixer change.
 import streamDeck, { type DidReceiveSettingsEvent, type KeyAction, type KeyDownEvent, type KeyUpEvent, SingletonAction, type WillAppearEvent, type WillDisappearEvent } from "@elgato/streamdeck";
 import type { JsonObject } from "@elgato/utils";
+import { FeedbackPainter } from "@rocklobster42195/streamdeck-kit";
 import { mixerConnection } from "../mixer/connection";
 import { renderChannelMessage } from "../render/channel-key";
 
-export type KeyInstance<S extends JsonObject> = { id: string; action: KeyAction<S>; settings: S; downAt?: number; lastImage?: string };
+export type KeyInstance<S extends JsonObject> = { id: string; action: KeyAction<S>; settings: S; downAt?: number; lastImage?: string; /** The way to the deck, with the keys' background (black or transparent). */ painter: FeedbackPainter };
 
 /** A press this long counts as "hold". */
 export const HOLD_MS = 600;
@@ -27,11 +28,14 @@ export abstract class MixerKey<S extends JsonObject> extends SingletonAction<S> 
 
     override onWillAppear(ev: WillAppearEvent<S>): void {
         if (!ev.action.isKey()) return;
-        this.instances.set(ev.action.id, { id: ev.action.id, action: ev.action, settings: ev.payload.settings });
+        const { action } = ev;
+        this.instances.get(action.id)?.painter.dispose();
+        this.instances.set(action.id, { id: action.id, action, settings: ev.payload.settings, painter: new FeedbackPainter((image) => action.setImage(image)) });
         this.render(ev.action.id);
     }
 
     override onWillDisappear(ev: WillDisappearEvent<S>): void {
+        this.instances.get(ev.action.id)?.painter.dispose();
         this.instances.delete(ev.action.id);
     }
 
@@ -71,6 +75,6 @@ export abstract class MixerKey<S extends JsonObject> extends SingletonAction<S> 
                   : (this.image(inst) ?? renderChannelMessage("choose", t("key.choose")));
         if (image === inst.lastImage) return;
         inst.lastImage = image;
-        void inst.action.setImage(image).catch((e) => streamDeck.logger.warn("[key] setImage failed", e));
+        inst.painter.draw(image);
     }
 }

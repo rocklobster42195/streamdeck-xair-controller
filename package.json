@@ -20,6 +20,7 @@
         "sim:keys": "node tools/sd-sim/keys.mjs sim-out",
         "sim:scenes": "node tools/sd-sim/scenes.mjs sim-out",
         "sim:bus": "node tools/sd-sim/bus.mjs",
+        "sim:transparent": "node tools/sd-sim/transparent.mjs sim-out",
         "showcase": "node tools/sd-sim/showcase.mjs"
     },
     "devDependencies": {

@@ -15,6 +15,8 @@ type SendSettings = {
     target?: string;
     style?: FaderStyle;
     header?: FaderHeader;
+    /** "transparent": the touch strip's own background shows through. */
+    stripBackground?: "black" | "transparent";
     step?: number;
     /** Level (dB) to restore when the send is switched back on (X-Air has no send switch). */
     lastOnDb?: number;
