@@ -4,6 +4,9 @@ All notable changes to the X-Air Controller are documented here.
 
 ## [Unreleased]
 
+### Changed
+- **New symbols for choosing the look** of the Fader and Send dials and the Channel key: two rows of LEDs with their peaks for Digital, a VU meter for Classic (kit 0.1.0-alpha.48, as in the System Audio Controller).
+
 ## [0.1.0-alpha.1] — 2026-10-25
 
 ### Fixed

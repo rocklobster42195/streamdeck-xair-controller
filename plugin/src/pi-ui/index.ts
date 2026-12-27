@@ -1,12 +1,12 @@
 // Entry of the property inspector bundle (ui/pi.js): the kit's components plus XR-C's connection card.
 // The same page runs as the short PI and, with "?window", as the settings window (the kit's
 // src/pi/window.ts): sections with class "pi-win" show only there.
-import { definePiComponents, initConditionalVisibility, initSettingsWindow, sd, settingsWindowShown, translateDom, type PiChoice, type PiChoiceOption } from "@rocklobster42195/streamdeck-kit/pi";
-import { mdiCardText, mdiChartBar, mdiChartDonut, mdiCircleSlice3, mdiGauge } from "@mdi/js";
+import { definePiComponents, initConditionalVisibility, initSettingsWindow, LOOK_ICONS, sd, settingsWindowShown, translateDom, type PiChoice, type PiChoiceOption } from "@rocklobster42195/streamdeck-kit/pi";
+import { mdiCardText } from "@mdi/js";
 import { XacConnectionCard } from "./connection-card";
 
 /** MDI paths for <pi-choice data-options='[{"icon":"…"}]'> tiles. */
-const CHOICE_ICONS: Record<string, string> = { digital: mdiChartBar, classic: mdiGauge, ring: mdiChartDonut, pie: mdiCircleSlice3, scribble: mdiCardText };
+const CHOICE_ICONS: Record<string, string> = { ...LOOK_ICONS, scribble: mdiCardText };
 
 sd.onReady(() => {
     translateDom();
